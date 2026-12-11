@@ -62,7 +62,7 @@ body { font-family: "DM Sans", sans-serif; color: var(--ink); min-height: 100vh;
 .dl { flex: 1 1 0%; height: 1px; background: rgba(255, 255, 255, 0.2); }
 .di { width: 38px; height: 38px; border-radius: 11px; background: linear-gradient(135deg,var(--gold),var(--gold-dk)); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; box-shadow: rgba(212, 168, 67, 0.42) 0px 4px 16px; }
 .sec-lbl { font-size: 0.67rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); margin-bottom: 16px; animation: 0.6s ease 0.38s 1 normal both running fadeUp; }
-.lcard { position: relative; display: flex; align-items: stretch; background: var(--card-bg); border-radius: var(--r-lg); border: 1.5px solid rgba(255, 255, 255, 0.85); overflow: hidden; margin-bottom: 14px; box-shadow: var(--sh-md); cursor: pointer; text-decoration: none; color: var(--ink); transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s; animation: 0.6s ease 0s 1 normal both running fadeUp; }
+.lcard { position: relative; display: flex; align-items: stretch; background: transparent; border-radius: var(--r-lg); border: 1.5px solid rgba(255, 255, 255, 0.35); overflow: hidden; margin-bottom: 14px; box-shadow: var(--sh-md); cursor: pointer; text-decoration: none; color: #fff; transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s; animation: 0.6s ease 0s 1 normal both running fadeUp; }
 .lcard:hover { transform: translateY(-5px) scale(1.007); box-shadow: var(--sh-lg); }
 .lcard:nth-child(1) { animation-delay: 0.42s; }
 .lcard:nth-child(2) { animation-delay: 0.52s; }
@@ -73,14 +73,14 @@ body { font-family: "DM Sans", sans-serif; color: var(--ink); min-height: 100vh;
 .lcard:hover .nbubble { transform: scale(1.14) rotate(-5deg); }
 .cbody { flex: 1 1 0%; padding: 24px 20px 24px 6px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .ctext { flex: 1 1 0%; }
-.ctitle { font-family: "DM Serif Display", serif; font-size: 1.22rem; font-weight: 400; color: var(--ink); line-height: 1.25; margin-bottom: 5px; transition: color 0.2s; }
-.cdesc { font-size: 0.82rem; color: var(--ink-soft); line-height: 1.5; }
+.ctitle { font-family: "DM Serif Display", serif; font-size: 1.22rem; font-weight: 400; color: #fff; line-height: 1.25; margin-bottom: 5px; transition: color 0.2s; }
+.cdesc { font-size: 0.82rem; color: rgba(255, 255, 255, 0.82); line-height: 1.5; }
 .ctags { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
 .tag { display: inline-block; padding: 3px 10px; border-radius: 50px; font-size: 0.68rem; font-weight: 600; }
 .cright { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; padding-right: 6px; }
-.carr { width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 1rem; color: rgba(13, 17, 23, 0.35); transition: 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
-.lcard:hover .carr { transform: translate(3px, -3px) scale(1.18); color: var(--ink); border-color: rgba(13, 17, 23, 0.28); }
-.clvl { font-size: 0.64rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(13, 17, 23, 0.3); }
+.carr { width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.38); display: flex; align-items: center; justify-content: center; font-size: 1rem; color: rgba(255, 255, 255, 0.7); transition: 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.lcard:hover .carr { transform: translate(3px, -3px) scale(1.18); color: #fff; border-color: rgba(255, 255, 255, 0.7); }
+.clvl { font-size: 0.64rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); }
 .c1 .strip { background: linear-gradient(rgb(33, 118, 187), rgb(13, 77, 128)); }
 .c1 .nbubble { background: var(--sky-lt); color: var(--sky); }
 .c1:hover { border-color: rgba(24, 103, 166, 0.35); }
@@ -102,8 +102,8 @@ body { font-family: "DM Sans", sans-serif; color: var(--ink); min-height: 100vh;
 .st { font-size: 0.67rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255, 255, 255, 0.48); white-space: nowrap; }
 .fcard { position: relative; border-radius: var(--r-lg); overflow: hidden; cursor: pointer; text-decoration: none; color: inherit; display: block; width: 100%; animation: 0.7s ease 0.78s 1 normal both running fadeUp; box-shadow: var(--sh-lg); transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s; border: 1.5px solid rgba(255, 255, 255, 0.16); }
 .fcard:hover { transform: translateY(-7px) scale(1.007); box-shadow: rgba(0, 0, 0, 0.38) 0px 30px 80px; }
-.fbg { position: absolute; inset: 0px; background: linear-gradient(135deg, rgb(7, 37, 63) 0%, rgb(8, 74, 66) 38%, rgb(26, 17, 69) 100%); }
-.fbg::after { content: ""; position: absolute; inset: 0px; background: radial-gradient(70% 60% at 14% 42%, rgba(212, 168, 67, 0.24) 0%, transparent 55%), radial-gradient(50% 50% at 84% 18%, rgba(13, 165, 148, 0.22) 0%, transparent 50%), radial-gradient(35% 35% at 68% 82%, rgba(255, 255, 255, 0.05) 0%, transparent 45%); }
+.fbg { position: absolute; inset: 0px; background: transparent; }
+.fbg::after { content: ""; position: absolute; inset: 0px; background: none; }
 .fshape { position: absolute; border-radius: 50%; pointer-events: none; }
 .fs1 { width: 360px; height: 360px; background: rgba(212, 168, 67, 0.14); top: -100px; right: -80px; filter: blur(42px); }
 .fs2 { width: 220px; height: 220px; background: rgba(255, 255, 255, 0.07); bottom: -55px; left: 24%; filter: blur(32px); }
