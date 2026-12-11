@@ -866,9 +866,9 @@
         /* Projects */
         .projects {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
             gap: 30px;
-            max-width: 1200px;
+            max-width: 1000px;
             margin: 0 auto;
         }
 
@@ -923,6 +923,78 @@
             background: rgba(77, 150, 255, 0.15);
             color: var(--text-accent-blue);
             border: 1px solid rgba(77,150,255,0.3);
+        }
+
+        .project-preview {
+            position: relative;
+            display: block;
+            height: 220px;
+            overflow: hidden;
+            text-decoration: none;
+            background: linear-gradient(135deg, var(--p-accent-1), var(--p-accent-2));
+        }
+
+        .project-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .project-preview:hover img {
+            transform: scale(1.05);
+        }
+
+        .project-visit {
+            position: absolute;
+            right: 14px;
+            bottom: 14px;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #fff;
+            background: rgba(10,10,15,0.72);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255,255,255,0.25);
+            opacity: 0;
+            transform: translateY(8px);
+            transition: all 0.3s ease;
+        }
+
+        .project-preview:hover .project-visit {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 16px;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #fff;
+            text-decoration: none;
+            background: linear-gradient(135deg, var(--p-accent-1), var(--p-accent-2));
+            transition: all 0.3s ease;
+        }
+
+        .project-link:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-strong);
+        }
+
+        .project-link svg {
+            width: 14px;
+            height: 14px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
         }
 
         /* Contact */
@@ -1558,31 +1630,72 @@
         <h2 class="section-title"><span class="i18n" data-i18n="projects.title">Featured Projects</span></h2>
         <p class="section-subtitle"><span class="i18n" data-i18n="projects.subtitle">Some of my recent work</span></p>
         <div class="projects">
-            <div class="project-card" style="--p-accent-1:#4d96ff;--p-accent-2:#b983ff;">
-                <div class="project-img">&#128421;</div>
+            <div class="project-card" style="--p-accent-1:#ff5a3c;--p-accent-2:#ffb020;">
+                <a class="project-preview" href="https://mozazresources.my" target="_blank" rel="noopener noreferrer" aria-label="Visit Mozaz Resources website">
+                    <img src="project-thumbs/mozazresources.jpg" alt="Mozaz Resources website front page" loading="lazy">
+                    <span class="project-visit i18n" data-i18n="projects.visit">Visit Website</span>
+                </a>
                 <div class="project-body">
-                    <h3><span class="i18n" data-i18n="projects.p1Title">Smart Dashboard</span></h3>
-                    <p><span class="i18n" data-i18n="projects.p1Desc">A real-time analytics dashboard with interactive charts and customizable widgets.</span></p>
-                    <span class="tag">React</span>
-                    <span class="tag">Node.js</span>
+                    <h3><span class="i18n" data-i18n="projects.p1Title">Mozaz Resources</span></h3>
+                    <p><span class="i18n" data-i18n="projects.p1Desc">Air-conditioning and home service company website for Kuala Lumpur, with service listings, quotation requests, and WhatsApp booking.</span></p>
+                    <span class="tag">Website</span>
+                    <span class="tag">Responsive</span>
+                    <span class="tag">Booking</span>
+                    <a class="project-link" href="https://mozazresources.my" target="_blank" rel="noopener noreferrer">
+                        <span class="i18n" data-i18n="projects.visit">Visit Website</span>
+                        <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H9m8 0v8"/></svg>
+                    </a>
                 </div>
             </div>
-            <div class="project-card" style="--p-accent-1:#ff6b6b;--p-accent-2:#ffd93d;">
-                <div class="project-img">&#128241;</div>
+            <div class="project-card" style="--p-accent-1:#0d47a1;--p-accent-2:#ff7a00;">
+                <a class="project-preview" href="https://zazaairconservices.com" target="_blank" rel="noopener noreferrer" aria-label="Visit Zaza Aircon Enterprise website">
+                    <img src="project-thumbs/zazaairconservices.jpg" alt="Zaza Aircon Enterprise website front page" loading="lazy">
+                    <span class="project-visit i18n" data-i18n="projects.visit">Visit Website</span>
+                </a>
                 <div class="project-body">
-                    <h3><span class="i18n" data-i18n="projects.p2Title">E-commerce App</span></h3>
-                    <p><span class="i18n" data-i18n="projects.p2Desc">Fully-featured online store with secure payments, cart management, and admin panel.</span></p>
-                    <span class="tag">Vue</span>
-                    <span class="tag">Firebase</span>
+                    <h3><span class="i18n" data-i18n="projects.p2Title">Zaza Aircon Enterprise</span></h3>
+                    <p><span class="i18n" data-i18n="projects.p2Desc">Air-conditioning service website for KL and Selangor offering free gas top-up, 24/7 emergency support, and online booking.</span></p>
+                    <span class="tag">Website</span>
+                    <span class="tag">Booking</span>
+                    <span class="tag">SEO</span>
+                    <a class="project-link" href="https://zazaairconservices.com" target="_blank" rel="noopener noreferrer">
+                        <span class="i18n" data-i18n="projects.visit">Visit Website</span>
+                        <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H9m8 0v8"/></svg>
+                    </a>
                 </div>
             </div>
-            <div class="project-card" style="--p-accent-1:#6bcb77;--p-accent-2:#4d96ff;">
-                <div class="project-img">&#127919;</div>
+            <div class="project-card" style="--p-accent-1:#1e88e5;--p-accent-2:#ff9800;">
+                <a class="project-preview" href="https://expertsairconditioning.com" target="_blank" rel="noopener noreferrer" aria-label="Visit Experts Air Conditioning website">
+                    <img src="project-thumbs/expertsairconditioning.jpg" alt="Experts Air Conditioning website front page" loading="lazy">
+                    <span class="project-visit i18n" data-i18n="projects.visit">Visit Website</span>
+                </a>
                 <div class="project-body">
-                    <h3><span class="i18n" data-i18n="projects.p3Title">Brand Portfolio</span></h3>
-                    <p><span class="i18n" data-i18n="projects.p3Desc">An elegant showcase of creative works with smooth animations and storytelling.</span></p>
-                    <span class="tag">Portfolio</span>
-                    <span class="tag">GSAP</span>
+                    <h3><span class="i18n" data-i18n="projects.p3Title">Experts Air Conditioning</span></h3>
+                    <p><span class="i18n" data-i18n="projects.p3Desc">Air-conditioning solutions website covering repair, service, supply, and installation across KL and Selangor.</span></p>
+                    <span class="tag">Website</span>
+                    <span class="tag">Responsive</span>
+                    <span class="tag">Services</span>
+                    <a class="project-link" href="https://expertsairconditioning.com" target="_blank" rel="noopener noreferrer">
+                        <span class="i18n" data-i18n="projects.visit">Visit Website</span>
+                        <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H9m8 0v8"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="project-card" style="--p-accent-1:#22c55e;--p-accent-2:#06b6d4;">
+                <a class="project-preview" href="https://arcticflow.expertsairconditioning.com" target="_blank" rel="noopener noreferrer" aria-label="Visit ArcticFlow website">
+                    <img src="project-thumbs/arcticflow.jpg" alt="ArcticFlow website front page" loading="lazy">
+                    <span class="project-visit i18n" data-i18n="projects.visit">Visit Website</span>
+                </a>
+                <div class="project-body">
+                    <h3><span class="i18n" data-i18n="projects.p4Title">ArcticFlow</span></h3>
+                    <p><span class="i18n" data-i18n="projects.p4Desc">A web platform for air-conditioning contractors with job booking, crew scheduling, instant invoicing, and online payments.</span></p>
+                    <span class="tag">Web App</span>
+                    <span class="tag">SaaS</span>
+                    <span class="tag">Payments</span>
+                    <a class="project-link" href="https://arcticflow.expertsairconditioning.com" target="_blank" rel="noopener noreferrer">
+                        <span class="i18n" data-i18n="projects.visit">Visit Website</span>
+                        <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H9m8 0v8"/></svg>
+                    </a>
                 </div>
             </div>
         </div>
@@ -1889,12 +2002,15 @@
                 "skills.problemDesc": "Creative thinking and strong analytical skills to tackle complex technical challenges.",
                 "projects.title": "Featured Projects",
                 "projects.subtitle": "Some of my recent work",
-                "projects.p1Title": "Smart Dashboard",
-                "projects.p1Desc": "A real-time analytics dashboard with interactive charts and customizable widgets.",
-                "projects.p2Title": "E-commerce App",
-                "projects.p2Desc": "Fully-featured online store with secure payments, cart management, and admin panel.",
-                "projects.p3Title": "Brand Portfolio",
-                "projects.p3Desc": "An elegant showcase of creative works with smooth animations and storytelling.",
+                "projects.visit": "Visit Website",
+                "projects.p1Title": "Mozaz Resources",
+                "projects.p1Desc": "Air-conditioning and home service company website for Kuala Lumpur, with service listings, quotation requests, and WhatsApp booking.",
+                "projects.p2Title": "Zaza Aircon Enterprise",
+                "projects.p2Desc": "Air-conditioning service website for KL and Selangor offering free gas top-up, 24/7 emergency support, and online booking.",
+                "projects.p3Title": "Experts Air Conditioning",
+                "projects.p3Desc": "Air-conditioning solutions website covering repair, service, supply, and installation across KL and Selangor.",
+                "projects.p4Title": "ArcticFlow",
+                "projects.p4Desc": "A web platform for air-conditioning contractors with job booking, crew scheduling, instant invoicing, and online payments.",
                 "contact.title": "Get In Touch",
                 "contact.subtitle": "I'd love to hear from you!",
                 "contact.email": "Email",
@@ -1999,12 +2115,15 @@
                 "skills.problemDesc": "以創意思考與強大的分析能力，解決複雜的技術挑戰。",
                 "projects.title": "精選專案",
                 "projects.subtitle": "我近期的一些作品",
-                "projects.p1Title": "智慧儀表板",
-                "projects.p1Desc": "一個具備互動式圖表與可自訂小工具的即時分析儀表板。",
-                "projects.p2Title": "電子商務應用程式",
-                "projects.p2Desc": "具備安全付款、購物車管理與管理後台的完整線上商店。",
-                "projects.p3Title": "品牌作品集",
-                "projects.p3Desc": "以流暢動畫與說故事方式呈現創意作品的優雅展示。",
+                "projects.visit": "瀏覽網站",
+                "projects.p1Title": "Mozaz Resources",
+                "projects.p1Desc": "吉隆坡冷氣與居家服務公司網站，提供服務項目、索取報價與 WhatsApp 預約。",
+                "projects.p2Title": "Zaza Aircon Enterprise",
+                "projects.p2Desc": "服務吉隆坡與雪蘭莪的冷氣服務網站，提供免費補充冷媒、24 小時緊急支援與線上預約。",
+                "projects.p3Title": "Experts Air Conditioning",
+                "projects.p3Desc": "涵蓋吉隆坡與雪蘭莪的冷氣解決方案網站，提供維修、保養、供應與安裝服務。",
+                "projects.p4Title": "ArcticFlow",
+                "projects.p4Desc": "為冷氣工程承包商打造的網路平台，具備工作預約、團隊排程、即時開立發票與線上付款功能。",
                 "contact.title": "與我聯繫",
                 "contact.subtitle": "很期待收到你的訊息！",
                 "contact.email": "電子郵件",
