@@ -70,6 +70,17 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
 .cd-num{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:#fcd34d;line-height:1;min-width:50px}
 .cd-lbl{font-size:.58rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.40);margin-top:2px}
 .cd-gregorian{font-size:.75rem;color:rgba(232,240,254,.50);font-weight:600}
+.cd-last{font-size:.7rem;color:rgba(232,240,254,.62);margin-bottom:10px;letter-spacing:.3px}
+.cd-last b{color:#fcd34d;font-weight:800}
+.cd-next{font-size:.72rem;color:#7ee8a2;font-weight:700;margin-top:2px}
+.cd-years{margin-top:12px;border-top:1px solid rgba(255,255,255,.08);padding-top:10px;display:flex;flex-direction:column;gap:6px;text-align:left}
+.cd-year-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.66rem;color:rgba(232,240,254,.62);line-height:1.3}
+.cd-year-row.past{opacity:.6}
+.cd-year-row.next{color:#fcd34d;font-weight:700}
+.cd-year-label{font-weight:700;white-space:nowrap}
+.cd-year-tag{font-size:.52rem;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:2px 6px;border-radius:50px;background:rgba(255,255,255,.08);color:rgba(232,240,254,.6);white-space:nowrap;flex-shrink:0}
+.cd-year-row.next .cd-year-tag{background:rgba(201,168,76,.25);color:#fcd34d}
+.cd-year-row.past .cd-year-tag{background:rgba(126,232,162,.16);color:#7ee8a2}
 
 /* ── CALENDAR GRID ── */
 .cal-section{margin-bottom:48px}
@@ -211,7 +222,6 @@ document.getElementById("topBtn").onclick = function(e) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 };
 </script>
-</style>
 </head>
 <body>
 
@@ -219,7 +229,7 @@ document.getElementById("topBtn").onclick = function(e) {
 <div class="stars-bg" id="starsEl"></div>
 
 <nav>
-  <a class="nav-brand" href="index.html">☪️ Islamic Festivals · Taiwan 2026</a>
+  <a class="nav-brand" id="navBrand" href="index.html">☪️ Islamic Festivals · Taiwan 2026</a>
   <div class="nav-links">
     <a class="nav-link" href="index.html">🏠 Home</a>
     <a class="nav-link" href="ramadan.html">🌙 Ramadan</a>
@@ -269,7 +279,7 @@ document.getElementById("topBtn").onclick = function(e) {
   <div class="cal-section">
     <div class="cal-section-title">
       <div class="cst-icon">📅</div>
-      <div class="cst-text"><h2>2026 Calendar — Key Islamic Months</h2><p>Gregorian & Hijri dates side by side • Auto-updates daily</p></div>
+      <div class="cst-text"><h2 id="gridTitle">2026 Calendar — Key Islamic Months</h2><p id="gridSubtitle">Gregorian &amp; Hijri dates side by side • Auto-updates daily</p></div>
     </div>
     <div class="month-grid" id="monthGrids"></div>
   </div>
@@ -278,11 +288,11 @@ document.getElementById("topBtn").onclick = function(e) {
   <div class="cal-section">
     <div class="cal-section-title">
       <div class="cst-icon">📿</div>
-      <div class="cst-text"><h2>All 12 Islamic Months — 1447 & 1448H</h2><p>Complete Hijri-Gregorian correspondence for 2026</p></div>
+      <div class="cst-text"><h2 id="tableTitle">All 12 Islamic Months — 1447 &amp; 1448H</h2><p id="tableSubtitle">Complete Hijri-Gregorian correspondence for 2026</p></div>
     </div>
     <table class="months-table">
       <thead><tr><th>#</th><th>Hijri Month</th><th>Arabic</th><th>Gregorian Approx.</th><th>Key Events</th><th>Days</th></tr></thead>
-      <tbody>
+      <tbody id="monthsTbody">
         <tr><td>1</td><td>Muharram 1447</td><td class="mn-arabic">مُحَرَّم</td><td>Jul 8 – Aug 5, 2025</td><td><span class="badge-sm b-gold">Islamic New Year</span> <span class="badge-sm b-teal">Ashura</span></td><td>30</td></tr>
         <tr><td>2</td><td>Safar 1447</td><td class="mn-arabic">صَفَر</td><td>Aug 6 – Sep 4, 2025</td><td>—</td><td>29</td></tr>
         <tr><td>3</td><td>Rabi al-Awwal 1447</td><td class="mn-arabic">رَبِيع الأَوَّل</td><td>Sep 5 – Oct 3, 2025</td><td><span class="badge-sm b-green">Mawlid al-Nabi</span></td><td>29</td></tr>
@@ -317,7 +327,7 @@ document.getElementById("topBtn").onclick = function(e) {
 
 </div>
 
-<footer>☪️ Islamic Festivals in Taiwan 2026 · <a href="index.html">Home</a> · Hijri dates based on Umm al-Qura calendar · May vary ±1–2 days by moon sighting</footer>
+<footer id="siteFooter">☪️ Islamic Festivals in Taiwan 2026 · <a href="index.html">Home</a> · Hijri dates based on Umm al-Qura calendar · May vary ±1–2 days by moon sighting</footer>
 
 <script>
 /* ── Generate stars ── */
@@ -329,30 +339,38 @@ for(let i=0;i<120;i++){
   starsEl.appendChild(s);
 }
 
-/* ── Hijri Calculation (Kuwaiti algorithm) ── */
-function gregorianToHijri(gDate){
-  const jd=gregorianToJD(gDate.getFullYear(),gDate.getMonth()+1,gDate.getDate());
-  return jdToHijri(jd);
-}
+/* ── Hijri <-> Gregorian (tabular Islamic calendar) ── */
 function gregorianToJD(y,m,d){
   if(m<3){y--;m+=12}
   const A=Math.floor(y/100), B=2-A+Math.floor(A/4);
   return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5;
 }
+function jdToGregorian(jd){
+  jd=jd+0.5;
+  let z=Math.floor(jd);
+  if(z>=2299161){const alpha=Math.floor((z-1867216.25)/36524.25);z=z+1+alpha-Math.floor(alpha/4);}
+  const b=z+1524, c=Math.floor((b-122.1)/365.25), d=Math.floor(365.25*c), e=Math.floor((b-d)/30.6001);
+  const day=b-d-Math.floor(30.6001*e);
+  const month=e<14?e-1:e-13;
+  const year=month>2?c-4716:c-4715;
+  return{year,month,day};
+}
+function hijriToJD(y,m,d){
+  return d+Math.ceil(29.5*(m-1))+(y-1)*354+Math.floor((3+11*y)/30)+1948439.5-1;
+}
 function jdToHijri(jd){
   jd=Math.floor(jd)+0.5;
-  const z=jd-1948439.5;
-  const a=Math.floor((z-0.25)/10631);
-  const b=z-10631*a+354;
-  const c=Math.floor((10985-b)/5965);
-  const d=b-29.5001*c+29;
-  let month=Math.floor(d);
-  const i=Math.floor(month/2)+4-Math.floor(month)-Math.floor(Math.abs(6-month)/6);
-  const day=Math.round(d-month);
-  const year=30*a+c-45;
-  month=month-1;
-  if(month<1)month=12;
+  const year=Math.floor((30*(jd-1948439.5)+10646)/10631);
+  const month=Math.min(12,Math.ceil((jd-29-hijriToJD(year,1,1))/29.5)+1);
+  const day=Math.ceil(jd-hijriToJD(year,month,1)+1);
   return{year,month,day};
+}
+function gregorianToHijri(gDate){
+  return jdToHijri(gregorianToJD(gDate.getFullYear(),gDate.getMonth()+1,gDate.getDate()));
+}
+function hijriToGregorian(hy,hm,hd){
+  const g=jdToGregorian(hijriToJD(hy,hm,hd));
+  return new Date(g.year,g.month-1,g.day);
 }
 const hijriMonthNames=['Muharram','Safar','Rabi\' al-Awwal','Rabi\' al-Thani','Jumada al-Awwal','Jumada al-Thani','Rajab','Sha\'ban','Ramadan','Shawwal','Dhul Qa\'dah','Dhul Hijjah'];
 const hijriArabic=['مُحَرَّم','صَفَر','رَبِيع الأَوَّل','رَبِيع الثَّانِي','جُمَادَى الأُولَى','جُمَادَى الثَّانِيَة','رَجَب','شَعْبَان','رَمَضَان','شَوَّال','ذُو القَعْدَة','ذُو الحِجَّة'];
@@ -373,89 +391,182 @@ function updateClock(){
 setInterval(updateClock,1000);
 updateClock();
 
-/* ── Countdowns ── */
-const events=[
-  {name:'Ramadan 2026 End',date:new Date('2026-03-18T23:59:00+08:00'),icon:'🌙',label:'Ramadan Ends'},
-  {name:'Eid ul Fitr',date:new Date('2026-03-19T07:00:00+08:00'),icon:'🎉',label:'1 Shawwal 1447H'},
-  {name:'Laylat al-Qadr',date:new Date('2026-03-16T20:00:00+08:00'),icon:'⭐',label:'Night of Power (27 Ramadan)'},
-  {name:'Eid ul Adha',date:new Date('2026-05-27T07:00:00+08:00'),icon:'🐑',label:'10 Dhul Hijjah 1447H'},
-  {name:'Day of Arafah',date:new Date('2026-05-26T07:00:00+08:00'),icon:'🕋',label:'9 Dhul Hijjah — Fasting Day'},
+/* ── Recurring Islamic events (auto-rolls every year) ── */
+const EVENT_DEFS=[
+  {key:'ramadan', name:'Ramadan', icon:'🌙', month:9, day:1, cls:'event'},
+  {key:'laylat', name:'Laylat al-Qadr', icon:'⭐', month:9, day:27, cls:'event'},
+  {key:'eidfitr', name:'Eid ul Fitr', icon:'🎉', month:10, day:1, cls:'event3'},
+  {key:'arafah', name:'Day of Arafah', icon:'🕋', month:12, day:9, cls:'event2'},
+  {key:'eidadha', name:'Eid ul Adha', icon:'🐑', month:12, day:10, cls:'event2'},
+  {key:'newyear', name:'Islamic New Year', icon:'📿', month:1, day:1, cls:'event3'},
 ];
+const MONTH_ABBR=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function startOfDay(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate());}
+function sameDay(a,b){return a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();}
+function fmtShort(d){return `${d.getDate()} ${MONTH_ABBR[d.getMonth()]} ${d.getFullYear()}`;}
+function getOccurrences(def){
+  const today=startOfDay(new Date());
+  const hy0=gregorianToHijri(today).year;
+  const occ=[];
+  for(let hy=hy0-1;hy<=hy0+4;hy++){
+    const dt=startOfDay(hijriToGregorian(hy,def.month,def.day));
+    occ.push({hy,date:dt,year:dt.getFullYear(),past:dt<today,isToday:sameDay(dt,today)});
+  }
+  return occ;
+}
+function buildEventCard(def){
+  const occ=getOccurrences(def);
+  const past=occ.filter(o=>o.past);
+  const upcoming=occ.filter(o=>!o.past);
+  const last=past.length?past[past.length-1]:null;
+  const next=upcoming.length?upcoming[0]:null;
+
+  let timer='';
+  if(next){
+    const diff=next.date-new Date();
+    if(sameDay(next.date,new Date())){
+      timer=`<div class="cd-timer"><div class="cd-num" style="color:#7ee8a2">Today</div></div>`;
+    } else {
+      const dd=Math.max(0,Math.floor(diff/864e5)),hh=Math.floor((diff%864e5)/36e5),mm=Math.floor((diff%36e5)/6e4),ss=Math.floor((diff%6e4)/1e3);
+      timer=`<div class="cd-timer">
+        <div class="cd-unit"><div class="cd-num">${dd}</div><div class="cd-lbl">Days</div></div>
+        <div class="cd-unit"><div class="cd-num">${String(hh).padStart(2,'0')}</div><div class="cd-lbl">Hrs</div></div>
+        <div class="cd-unit"><div class="cd-num">${String(mm).padStart(2,'0')}</div><div class="cd-lbl">Min</div></div>
+        <div class="cd-unit"><div class="cd-num">${String(ss).padStart(2,'0')}</div><div class="cd-lbl">Sec</div></div>
+      </div>`;
+    }
+  } else {
+    timer=`<div class="cd-timer"><div class="cd-num" style="color:#7ee8a2">—</div></div>`;
+  }
+
+  const yearRows=[];
+  if(last) yearRows.push(`<div class="cd-year-row past"><span class="cd-year-label">${def.name} ${last.year}</span><span>${fmtShort(last.date)}</span><span class="cd-year-tag">Last Dated</span></div>`);
+  upcoming.slice(0,3).forEach(function(o,i){
+    yearRows.push(`<div class="cd-year-row ${i===0?'next':''}"><span class="cd-year-label">${def.name} ${o.year}</span><span>${fmtShort(o.date)}</span><span class="cd-year-tag">${i===0?'Next':'Upcoming'}</span></div>`);
+  });
+
+  return `<div class="cd-card">
+    <div class="cd-event-icon">${def.icon}</div>
+    <div class="cd-event-name">${def.name}</div>
+    <div class="cd-last">Last Dated: <b>${last?fmtShort(last.date):'—'}</b></div>
+    ${timer}
+    ${next?`<div class="cd-next">Next: ${def.name} ${next.year} · ${fmtShort(next.date)}</div>`:''}
+    <div class="cd-years">${yearRows.join('')}</div>
+  </div>`;
+}
 function updateCountdowns(){
-  const now=new Date();
-  document.getElementById('countdownStrip').innerHTML=events.map(e=>{
-    const diff=e.date-now;
-    if(diff<=0) return `<div class="cd-card"><div class="cd-event-icon">${e.icon}</div><div class="cd-event-name">${e.name}</div><div style="font-size:1.2rem;color:#7ee8a2;font-weight:800">🎊 Completed!</div><div class="cd-gregorian">${e.label}</div></div>`;
-    const d=Math.floor(diff/864e5),h=Math.floor((diff%864e5)/36e5),m=Math.floor((diff%36e5)/6e4),s=Math.floor((diff%6e4)/1e3);
-    return `<div class="cd-card">
-      <div class="cd-event-icon">${e.icon}</div>
-      <div class="cd-event-name">${e.name}</div>
-      <div class="cd-timer">
-        <div class="cd-unit"><div class="cd-num">${d}</div><div class="cd-lbl">Days</div></div>
-        <div class="cd-unit"><div class="cd-num">${String(h).padStart(2,'0')}</div><div class="cd-lbl">Hrs</div></div>
-        <div class="cd-unit"><div class="cd-num">${String(m).padStart(2,'0')}</div><div class="cd-lbl">Min</div></div>
-        <div class="cd-unit"><div class="cd-num">${String(s).padStart(2,'0')}</div><div class="cd-lbl">Sec</div></div>
-      </div>
-      <div class="cd-gregorian">${e.label}</div>
-    </div>`;
-  }).join('');
+  document.getElementById('countdownStrip').innerHTML=EVENT_DEFS.map(buildEventCard).join('');
 }
 setInterval(updateCountdowns,1000);
 updateCountdowns();
 
-/* ── Monthly Calendar Grids ── */
-const islamicEvents={
-  '2026-02-18':'1 Ramadan 🌙','2026-02-19':'2 Ramadan','2026-02-20':'3 Ramadan','2026-02-21':'4 Ramadan','2026-02-22':'5 Ramadan','2026-02-23':'6 Ramadan','2026-02-24':'7 Ramadan','2026-02-25':'8 Ramadan','2026-02-26':'9 Ramadan','2026-02-27':'10 Ramadan','2026-02-28':'11 Ramadan',
-  '2026-03-01':'12 Ramadan','2026-03-02':'13 Ramadan','2026-03-03':'14 Ramadan','2026-03-04':'15 Ramadan','2026-03-05':'16 Ramadan','2026-03-06':'17 Ramadan','2026-03-07':'18 Ramadan','2026-03-08':'19 Ramadan','2026-03-09':'20 Ramadan','2026-03-10':'21 Ramadan','2026-03-11':'22 Ramadan','2026-03-12':'23 Ramadan','2026-03-13':'24 Ramadan','2026-03-14':'25 Ramadan','2026-03-15':'26 Ramadan','2026-03-16':'27 Ramadan ⭐ Laylat al-Qadr','2026-03-17':'28 Ramadan','2026-03-18':'29 Ramadan – Last Day',
-  '2026-03-19':'🎉 Eid ul Fitr!','2026-03-20':'2nd Eid Day','2026-03-21':'3rd Eid Day',
-  '2026-05-26':'Arafah Day 🕋','2026-05-27':'🐑 Eid ul Adha!','2026-05-28':'2nd Eid Day','2026-05-29':'3rd Eid Day','2026-05-30':'4th Eid Day',
-};
-const specialDays={'2026-03-19':'event3','2026-03-20':'event3','2026-03-21':'event3','2026-05-27':'event2','2026-05-28':'event2','2026-05-29':'event2','2026-05-30':'event2','2026-05-26':'event2'};
-const ramadanDays=[];
-for(let d=18;d<=28;d++) ramadanDays.push(`2026-02-${String(d).padStart(2,'0')}`);
-for(let d=1;d<=18;d++) ramadanDays.push(`2026-03-${String(d).padStart(2,'0')}`);
-
-const monthsToShow=[
-  {year:2026,month:1,hijriLabel:"Rajab–Sha'ban 1447"},
-  {year:2026,month:2,hijriLabel:'Sha\'ban–Ramadan 1447'},
-  {year:2026,month:3,hijriLabel:'Ramadan–Shawwal 1447'},
-  {year:2026,month:4,hijriLabel:'Shawwal–Dhul Qa\'dah 1447'},
-  {year:2026,month:5,hijriLabel:"Dhul Qa'dah–Dhul Hijjah 1447"},
-  {year:2026,month:6,hijriLabel:'Dhul Hijjah 1447–Muharram 1448'},
-];
+/* ── Monthly Calendar Grids (auto-updating) ── */
 const mNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
-const today=new Date();
 
-function buildMonthCard(year,month0,hijriLabel){
+function hijriLabelForMonth(year,month0){
+  const first=new Date(year,month0,1), last=new Date(year,month0+1,0);
+  const a=gregorianToHijri(first), b=gregorianToHijri(last);
+  if(a.month===b.month) return `${hijriMonthNames[a.month-1]} ${a.year}H`;
+  if(a.year===b.year) return `${hijriMonthNames[a.month-1]}–${hijriMonthNames[b.month-1]} ${b.year}H`;
+  return `${hijriMonthNames[a.month-1]} ${a.year}H–${hijriMonthNames[b.month-1]} ${b.year}H`;
+}
+function dayEventInfo(h){
+  if(h.month===9) return {cls:'event', label:'Ramadan'};
+  if(h.month===10&&h.day<=3) return {cls:'event3', label:'Eid ul Fitr'};
+  if(h.month===12&&h.day===9) return {cls:'event2', label:'Day of Arafah'};
+  if(h.month===12&&h.day>=10&&h.day<=13) return {cls:'event2', label:'Eid ul Adha'};
+  if(h.month===1&&h.day===1) return {cls:'event3', label:'Islamic New Year'};
+  return {cls:'', label:''};
+}
+function buildMonthCard(year,month0){
   const firstDay=new Date(year,month0,1).getDay();
   const daysInMonth=new Date(year,month0+1,0).getDate();
   const mLabel=mNames[month0];
   let html=`<div class="month-card">
     <div class="month-header">
-      <div><div class="month-name">${mLabel} ${year}</div><div class="month-year">${hijriLabel}</div></div>
+      <div><div class="month-name">${mLabel} ${year}</div><div class="month-year">${hijriLabelForMonth(year,month0)}</div></div>
     </div>
     <div class="day-header-row"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>`;
   let cells='';
   for(let i=0;i<firstDay;i++) cells+=`<div class="day-cell empty"></div>`;
   for(let d=1;d<=daysInMonth;d++){
-    const key=`${year}-${String(month0+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-    const isToday=d===today.getDate()&&month0===today.getMonth()&&year===today.getFullYear();
-    const isRamadan=ramadanDays.includes(key);
-    const sp=specialDays[key]||'';
-    const ev=islamicEvents[key]||'';
-    const cls=isToday?'today':(sp||( isRamadan?'event':''));
-    const h=gregorianToHijri(new Date(year,month0,d));
-    cells+=`<div class="day-cell ${cls}" title="${ev||key}">
+    const date=new Date(year,month0,d);
+    const now=new Date();
+    const isToday=d===now.getDate()&&month0===now.getMonth()&&year===now.getFullYear();
+    const h=gregorianToHijri(date);
+    const info=dayEventInfo(h);
+    const cls=isToday?'today':info.cls;
+    const title=`${d} ${mLabel} ${year} · ${h.day} ${hijriMonthNames[h.month-1]} ${h.year}H${info.label?' · '+info.label:''}`;
+    cells+=`<div class="day-cell ${cls}" title="${title}">
       <div class="dc-greg">${d}</div>
       <div class="dc-hijri">${h.day}</div>
-      ${ev?'<div class="dc-dot"></div>':''}
+      ${info.cls?'<div class="dc-dot"></div>':''}
     </div>`;
   }
   html+=`<div class="day-row">${cells}</div></div>`;
   return html;
 }
+function renderMonthGrids(){
+  const now=new Date();
+  const cards=[];
+  for(let i=0;i<6;i++){
+    const d=new Date(now.getFullYear(),now.getMonth()+i,1);
+    cards.push(buildMonthCard(d.getFullYear(),d.getMonth()));
+  }
+  document.getElementById('monthGrids').innerHTML=cards.join('');
+  const titleEl=document.getElementById('gridTitle');
+  if(titleEl) titleEl.textContent=`${now.getFullYear()} Calendar — Key Islamic Months`;
+}
 
-document.getElementById('monthGrids').innerHTML=monthsToShow.map(m=>buildMonthCard(m.year,m.month,m.hijriLabel)).join('');
+/* ── 12 Islamic Months Table (auto-updating) ── */
+function renderMonthsTable(){
+  const tbody=document.getElementById('monthsTbody');
+  if(!tbody) return;
+  const hy=gregorianToHijri(new Date()).year;
+  const rows=[];
+  for(let m=1;m<=12;m++){
+    const start=hijriToGregorian(hy,m,1);
+    const nextStart=(m===12)?hijriToGregorian(hy+1,1,1):hijriToGregorian(hy,m+1,1);
+    const end=new Date(nextStart.getTime()-864e5);
+    const days=Math.round((nextStart-start)/864e5);
+    const badges=[];
+    if(m===1) badges.push('<span class="badge-sm b-gold">Islamic New Year</span>','<span class="badge-sm b-teal">Ashura</span>');
+    if(m===3) badges.push('<span class="badge-sm b-green">Mawlid al-Nabi</span>');
+    if(m===7) badges.push('<span class="badge-sm b-green">Sacred Month</span>');
+    if(m===8) badges.push('<span class="badge-sm b-gold">Mid-Sha\'ban</span>');
+    if(m===9) badges.push('<span class="badge-sm b-green">Fasting</span>',`<span class="badge-sm b-gold">Laylat al-Qadr (${fmtShort(hijriToGregorian(hy,9,27))})</span>`);
+    if(m===10) badges.push(`<span class="badge-sm b-gold">Eid ul Fitr (${fmtShort(hijriToGregorian(hy,10,1))})</span>`);
+    if(m===11) badges.push('<span class="badge-sm b-green">Sacred Month</span>');
+    if(m===12) badges.push('<span class="badge-sm b-teal">Hajj</span>',`<span class="badge-sm b-gold">Eid ul Adha (${fmtShort(hijriToGregorian(hy,12,10))})</span>`);
+    const evt=badges.length?badges.join(' '):'—';
+    const rowCls=[9,10,12].indexOf(m)>-1?' class="event-row"':'';
+    const prefix=(m===9?'🌙 ':m===10?'🎉 ':m===12?'🐑 ':'');
+    rows.push(`<tr${rowCls}><td>${m}</td><td>${prefix}${hijriMonthNames[m-1]} ${hy}</td><td class="mn-arabic">${hijriArabic[m-1]}</td><td>${fmtShort(start)} – ${fmtShort(end)}</td><td>${evt}</td><td>${days}</td></tr>`);
+  }
+  tbody.innerHTML=rows.join('');
+  const titleEl=document.getElementById('tableTitle');
+  if(titleEl) titleEl.textContent=`All 12 Islamic Months — ${hy}H`;
+  const subEl=document.getElementById('tableSubtitle');
+  if(subEl){
+    const y1=hijriToGregorian(hy,1,1).getFullYear(), y2=hijriToGregorian(hy,12,1).getFullYear();
+    subEl.textContent=`Complete Hijri–Gregorian correspondence for ${y1}${y2!==y1?'–'+y2:''}`;
+  }
+}
+
+/* ── Keep year labels current everywhere ── */
+function updateYearLabels(){
+  const y=new Date().getFullYear();
+  document.title=`Islamic Calendar ${y} | Live Hijri Calendar | Taiwan`;
+  const nb=document.getElementById('navBrand');
+  if(nb) nb.textContent=`☪️ Islamic Festivals · Taiwan ${y}`;
+  const ft=document.getElementById('siteFooter');
+  if(ft) ft.innerHTML=`☪️ Islamic Festivals in Taiwan ${y} · <a href="index.html">Home</a> · Hijri dates auto-generated · May vary ±1–2 days by moon sighting`;
+}
+
+renderMonthGrids();
+renderMonthsTable();
+updateYearLabels();
+setInterval(function(){renderMonthGrids();renderMonthsTable();updateYearLabels();},60000);
 </script>
 </body>
 </html>
